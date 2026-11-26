@@ -34,8 +34,7 @@ def triggerd_fcm_notification(fcm_token, title, body, data_payload, image=None):
         },
         "payload": {
             "aps": {
-                "sound": "default",
-                "badge": 1
+                "sound": "default"
             }
         }
     }        

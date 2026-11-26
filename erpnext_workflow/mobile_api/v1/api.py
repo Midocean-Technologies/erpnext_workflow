@@ -474,6 +474,8 @@ def trigger_workflow_notification(doc, method):
         return
 
     approver_step = is_approver_step(doc.doctype, workflow_name, new_state)
+    if old_state and not approver_step and is_approver_step(doc.doctype, workflow_name, old_state):
+        return  # the approver has acted, so nobody else needs a push
     if approver_step and not is_workflow_action_already_created(doc):
         # Frappe checks the approver condition as the user who moved the document (e.g. the employee), so it creates
         # no Workflow Action for this step. Create it, so the approver sees the document in the mobile app lists.
