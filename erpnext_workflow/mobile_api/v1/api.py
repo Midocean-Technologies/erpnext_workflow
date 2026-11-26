@@ -26,11 +26,13 @@ def is_approver_step(doctype, workflow_name, state):
 
 
 def is_hidden_for_user(doctype, name):
-    """In the mobile app lists, a document at the approver step is shown only to its approver"""
+    """The mobile app is for approvals: hide Drafts, and show an approver-step document only to its approver"""
     if doctype not in APPROVER_FIELDS:
         return False
     workflow = get_workflow(doctype)
     state, approver = frappe.db.get_value(doctype, name, [workflow.workflow_state_field, APPROVER_FIELDS[doctype]]) or (None, None)
+    if state == "Draft":
+        return True
     return is_approver_step(doctype, workflow.name, state) and approver != frappe.session.user
 
 
