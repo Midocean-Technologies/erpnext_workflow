@@ -252,4 +252,4 @@ doc_events = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
-
+permission_query_conditions = {"Socket Notification List": "erpnext_workflow.mobile_api.v1.api.get_socket_notification_conditions"}

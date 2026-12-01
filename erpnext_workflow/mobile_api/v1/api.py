@@ -531,3 +531,9 @@ def trigger_workflow_notification(doc, method):
     frappe.db.commit()
     return message
     
+
+
+def get_socket_notification_conditions(user=None):
+    """Recent Activity and Alerts are hidden from the app: no notification row is returned to any user.
+    Notifications are still created, so push messages are still sent."""
+    return "1 = 0"
