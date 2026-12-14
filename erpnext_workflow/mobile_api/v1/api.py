@@ -9,7 +9,11 @@ from frappe.workflow.doctype.workflow_action.workflow_action import create_workf
 
 # At the workflow step whose transition condition uses this field (e.g. `frappe.session.user == doc.leave_approver`),
 # only that user gets the notification and sees the document in the mobile app
-APPROVER_FIELDS = {"Expense Claim": "expense_approver", "Leave Application": "leave_approver"}
+APPROVER_FIELDS = {
+    "Expense Claim": "expense_approver",
+    "Leave Application": "leave_approver",
+    "Attendance Request": "custom_attendance_approver",
+}
 
 
 def mobile_app_workflow_filters():
